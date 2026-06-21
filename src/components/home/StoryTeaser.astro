@@ -1,0 +1,44 @@
+---
+import Section from "@/components/Section.astro";
+import MediaSlot from "@/components/MediaSlot.astro";
+---
+
+<Section space="xl" class="story-teaser">
+  <div class="container story-teaser__grid">
+    <div class="story-teaser__media" data-reveal>
+      <MediaSlot slot="story-room" sizes="(min-width: 900px) 48vw, 90vw" />
+    </div>
+
+    <div class="story-teaser__copy" data-reveal data-reveal-delay="0.08">
+      <p class="label">The story</p>
+      <p class="story-teaser__body">
+        Benedicts has built its reputation the quiet way — through produce,
+        precision, and a deep sense of place. See how Norfolk shapes everything
+        we serve.
+      </p>
+      <a href="/story" class="link-underline">Read our story</a>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .story-teaser__grid {
+    display: grid;
+    gap: clamp(var(--space-md), 6vw, var(--space-xl));
+    align-items: center;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 900px) {
+    .story-teaser__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .story-teaser__body {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    margin-block: var(--space-md) var(--space-lg);
+    max-width: 26ch;
+  }
+</style>

@@ -1,0 +1,45 @@
+/*
+  Design tokens — the single source of truth for the Benedicts visual system.
+  Edit values here; every component reads from these custom properties.
+
+  Fonts are free stand-ins for a licensed pairing. A real engagement may later
+  swap the display face to a licensed Didone (e.g. Canela / GT Sectra) and the
+  body to Söhne — change --font-display / --font-body below and the @fontsource
+  imports in global.css.
+*/
+:root {
+  /* Colour — white canvas, near-black ink, single muted olive/sage accent */
+  --color-bg: #fbfbf9;          /* warm off-white */
+  --color-ink: #1a1a17;         /* near-black text */
+  --color-ink-soft: #595950;    /* muted secondary text */
+  --color-accent: #6f7353;      /* muted olive/sage — primary accent */
+  --color-accent-deep: #565a3f; /* hover/active accent */
+  --color-line: #e6e5df;        /* hairline dividers, used sparingly */
+
+  /* Type */
+  --font-display: "Fraunces", Georgia, serif;   /* high-contrast editorial serif */
+  --font-body: "Inter", system-ui, sans-serif;  /* clean humanist sans */
+
+  /* Modular type scale (1.25 ratio), fluid via clamp() */
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+  --step-0:  clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --step-1:  clamp(1.4rem, 1.2rem + 1vw, 1.85rem);
+  --step-2:  clamp(2rem, 1.6rem + 2vw, 3rem);
+  --step-3:  clamp(2.8rem, 2rem + 4vw, 5rem);
+  --step-4:  clamp(3.6rem, 2.2rem + 7vw, 8rem);   /* hero display */
+
+  /* Spacing scale */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+  --space-2xl: 12rem;
+
+  --maxw: 1440px;
+  --gutter: clamp(1.25rem, 5vw, 6rem);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 0.6s;
+}

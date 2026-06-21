@@ -1,0 +1,110 @@
+---
+import MediaSlot from "@/components/MediaSlot.astro";
+---
+
+<section class="hero" data-hero>
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="label hero__eyebrow" data-hero-eyebrow>
+        Norwich · Modern British · 3 AA Rosettes
+      </p>
+
+      <h1 class="hero__heading" data-hero-heading>
+        <span class="line"><span class="line__inner">The season,</span></span>
+        <span class="line"><span class="line__inner">on the plate.</span></span>
+      </h1>
+
+      <p class="hero__sub" data-hero-sub data-fade>
+        An award-winning kitchen on St Benedicts Street, where Norfolk's growers,
+        fishers and foragers set the menu.
+      </p>
+
+      <a class="cta" href="/book" data-hero-cta data-fade>Reserve a table</a>
+    </div>
+
+    <div class="hero__media" data-hero-img>
+      <MediaSlot
+        slot="hero-dish"
+        priority
+        sizes="(min-width: 900px) 52vw, 100vw"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: clamp(7rem, 16vh, 11rem) var(--space-xl);
+  }
+
+  .hero__inner {
+    display: grid;
+    gap: clamp(var(--space-md), 5vw, var(--space-xl));
+    align-items: center;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 900px) {
+    .hero__inner {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .hero__eyebrow {
+    margin-bottom: var(--space-md);
+  }
+
+  .hero__heading {
+    /* Sized to the half-width column so each phrase sits on one line. */
+    font-size: clamp(3rem, 1.8rem + 4vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+  }
+
+  /* Each line is an overflow mask; the inner span rises from below. */
+  .line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.04em; /* room for descenders within the mask */
+  }
+  .line__inner {
+    display: block;
+    will-change: transform;
+  }
+  .line:last-child .line__inner {
+    color: var(--color-accent);
+  }
+
+  .hero__sub {
+    margin-top: var(--space-md);
+    max-width: 42ch;
+    font-size: var(--step-1);
+    line-height: 1.4;
+    color: var(--color-ink-soft);
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+
+  .hero__cta,
+  .hero .cta {
+    margin-top: var(--space-lg);
+  }
+
+  .hero__media {
+    will-change: clip-path;
+  }
+
+  @media (max-width: 899px) {
+    .hero__media {
+      order: -1;
+    }
+  }
+</style>
+
+<script>
+  import "@/scripts/hero.client.ts";
+</script>

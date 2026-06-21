@@ -1,0 +1,67 @@
+---
+import Section from "@/components/Section.astro";
+
+// A taste of the tasting menu — kept short; the full menus live on /menus.
+const courses = [
+  "Snacks from the kitchen",
+  "Norfolk Asparagus · Brown Butter · Wild Garlic",
+  "Cromer Crab · Cucumber · Sea Herbs",
+  "Aged Red Poll Beef · Ember Onion · Bone Marrow",
+  "Burnt Honey Custard · Sheep's Milk · Toasted Oats",
+];
+---
+
+<Section space="xl" class="menu-teaser">
+  <div class="container menu-teaser__grid">
+    <div class="menu-teaser__intro">
+      <p class="label" data-reveal>Menus</p>
+      <p class="menu-teaser__body" data-reveal data-reveal-delay="0.05">
+        Choose the tasting menu for the full arc of the season, or the à la
+        carte for a shorter visit. Both change as the produce does.
+      </p>
+      <a href="/menus" class="cta" data-reveal data-reveal-delay="0.1">
+        View the menus
+      </a>
+    </div>
+
+    <ol class="menu-teaser__list" data-reveal-group>
+      {courses.map((c) => <li class="menu-teaser__course" data-reveal>{c}</li>)}
+    </ol>
+  </div>
+</Section>
+
+<style>
+  .menu-teaser__grid {
+    display: grid;
+    gap: clamp(var(--space-lg), 8vw, var(--space-xl));
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 900px) {
+    .menu-teaser__grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+  .menu-teaser__body {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    margin-block: var(--space-md) var(--space-lg);
+    max-width: 24ch;
+  }
+  .menu-teaser__list {
+    display: grid;
+    gap: 0;
+  }
+  .menu-teaser__course {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    line-height: 1.3;
+    padding-block: var(--space-sm);
+    border-top: 1px solid var(--color-line);
+  }
+  .menu-teaser__course:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+</style>

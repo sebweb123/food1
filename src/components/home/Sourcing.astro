@@ -1,0 +1,44 @@
+---
+import Section from "@/components/Section.astro";
+import MediaSlot from "@/components/MediaSlot.astro";
+---
+
+<Section space="xl" class="sourcing">
+  <div class="container sourcing__grid">
+    <div class="sourcing__copy">
+      <p class="label" data-reveal>Sourcing</p>
+      <p class="sourcing__body" data-reveal data-reveal-delay="0.05">
+        Most of our suppliers sit within an hour of the dining room. We buy
+        what's ready, cook what's landed, and let the county's larder lead. When
+        asparagus ends, it ends; when game arrives, it arrives. The menu simply
+        follows.
+      </p>
+    </div>
+
+    <div class="sourcing__media" data-reveal data-reveal-delay="0.1">
+      <MediaSlot slot="sourcing-field" sizes="(min-width: 900px) 46vw, 90vw" />
+    </div>
+  </div>
+</Section>
+
+<style>
+  .sourcing__grid {
+    display: grid;
+    gap: clamp(var(--space-md), 6vw, var(--space-xl));
+    align-items: center;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 900px) {
+    .sourcing__grid {
+      grid-template-columns: 1fr 1.1fr;
+    }
+  }
+  .sourcing__body {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-top: var(--space-md);
+    max-width: 34ch;
+  }
+</style>

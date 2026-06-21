@@ -1,0 +1,116 @@
+---
+import Container from "@/components/Container.astro";
+import Section from "@/components/Section.astro";
+import MediaSlot from "@/components/MediaSlot.astro";
+import type { AssetKey } from "@/lib/assets";
+
+const dishes: { slot: AssetKey; name: string; caption: string }[] = [
+  {
+    slot: "signature-01",
+    name: "Norfolk Asparagus · Brown Butter · Wild Garlic",
+    caption: "The first cut of the season, barely dressed.",
+  },
+  {
+    slot: "signature-02",
+    name: "Cromer Crab · Cucumber · Sea Herbs",
+    caption: "Caught along our coast, served cool and clean.",
+  },
+  {
+    slot: "signature-03",
+    name: "Aged Red Poll Beef · Ember Onion · Bone Marrow",
+    caption: "Native Norfolk cattle, cooked over fire.",
+  },
+  {
+    slot: "signature-04",
+    name: "Burnt Honey Custard · Sheep's Milk · Toasted Oats",
+    caption: "Sweetness with a darker edge.",
+  },
+];
+---
+
+<Section space="xl" class="sig">
+  <Container>
+    <header class="sig__head">
+      <p class="label" data-reveal>From the kitchen</p>
+      <p class="sig__intro" data-reveal data-reveal-delay="0.05">
+        A short menu, changed often. A few of the plates this season has brought
+        us lately.
+      </p>
+    </header>
+
+    <ul class="sig__grid">
+      {
+        dishes.map((dish, i) => (
+          <li class={`sig__item sig__item--${i + 1}`} data-reveal>
+            <MediaSlot
+              slot={dish.slot}
+              sizes="(min-width: 900px) 42vw, 88vw"
+              class="sig__media"
+            />
+            <div class="sig__caption">
+              <h3 class="sig__name">{dish.name}</h3>
+              <p class="sig__note">{dish.caption}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</Section>
+
+<style>
+  .sig__head {
+    display: grid;
+    gap: var(--space-sm);
+    max-width: 52ch;
+    margin-bottom: var(--space-xl);
+  }
+  .sig__intro {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .sig__grid {
+    display: grid;
+    gap: clamp(var(--space-lg), 8vw, var(--space-2xl)) var(--gutter);
+    grid-template-columns: 1fr;
+  }
+
+  .sig__caption {
+    margin-top: var(--space-md);
+  }
+  .sig__name {
+    font-size: var(--step-1);
+    font-weight: 500;
+    max-width: 24ch;
+  }
+  .sig__note {
+    margin-top: var(--space-xs);
+    color: var(--color-ink-soft);
+    font-size: var(--step-0);
+    max-width: 32ch;
+  }
+
+  /* Off-grid, asymmetric collage on larger screens. */
+  @media (min-width: 900px) {
+    .sig__grid {
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .sig__item--1 {
+      grid-column: 1 / 6;
+    }
+    .sig__item--2 {
+      grid-column: 8 / 13;
+      margin-top: var(--space-2xl);
+    }
+    .sig__item--3 {
+      grid-column: 2 / 7;
+    }
+    .sig__item--4 {
+      grid-column: 8 / 12;
+      margin-top: calc(-1 * var(--space-lg));
+    }
+  }
+</style>

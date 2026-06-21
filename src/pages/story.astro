@@ -1,0 +1,96 @@
+---
+import Base from "@/layouts/Base.astro";
+import Container from "@/components/Container.astro";
+import Section from "@/components/Section.astro";
+import MediaSlot from "@/components/MediaSlot.astro";
+---
+
+<Base
+  title="The Story — Benedicts, Norwich"
+  description="A Norfolk restaurant in the truest sense. How produce, precision and a deep sense of place shape modern British cooking at Benedicts, Norwich."
+>
+  <Section space="xl" class="story-hero">
+    <Container narrow>
+      <p class="label" data-reveal>The story</p>
+      <h1 class="story-hero__title" data-reveal data-reveal-delay="0.05">
+        A Norfolk restaurant, in the truest sense.
+      </h1>
+    </Container>
+  </Section>
+
+  <Section space="md">
+    <Container>
+      <div class="story-media" data-reveal>
+        <MediaSlot slot="story-room" sizes="100vw" />
+      </div>
+    </Container>
+  </Section>
+
+  <Section space="xl">
+    <Container narrow class="story-body">
+      <p data-reveal>
+        Benedicts sits on St Benedicts Street, in the heart of the Norwich
+        Lanes — a small dining room with a long view of its county.
+      </p>
+      <p data-reveal>
+        Modern British cooking here means something specific: Norfolk produce,
+        treated with restraint, served at the moment it's at its best. The
+        kitchen works to a short, seasonal menu that turns over as the fields
+        and the coast change.
+      </p>
+      <p data-reveal>
+        The result is food with a clear sense of where it comes from — precise,
+        generous, and unmistakably of this place.
+      </p>
+    </Container>
+  </Section>
+
+  <Section space="lg" border class="chef-note">
+    <Container narrow>
+      <p class="label" data-reveal>Chef's note</p>
+      <blockquote class="chef-note__quote" data-reveal data-reveal-delay="0.06">
+        [Personal note from Richard Bainbridge — head chef &amp; owner — to be
+        written and approved by the chef]
+      </blockquote>
+      <p class="chef-note__attrib" data-reveal>Richard Bainbridge · Head chef &amp; owner</p>
+    </Container>
+  </Section>
+
+  <Section space="lg" class="story-cta">
+    <Container narrow>
+      <a href="/book" class="cta" data-reveal>Reserve a table</a>
+    </Container>
+  </Section>
+</Base>
+
+<style>
+  .story-hero__title {
+    font-size: var(--step-3);
+    letter-spacing: -0.02em;
+    margin-top: var(--space-sm);
+    max-width: 16ch;
+  }
+  .story-body {
+    display: grid;
+    gap: var(--space-md);
+  }
+  .story-body p {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .chef-note__quote {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.3;
+    margin-block: var(--space-md);
+    color: var(--color-ink);
+    max-width: 40ch;
+  }
+  .chef-note__attrib {
+    color: var(--color-ink-soft);
+    font-size: var(--step--1);
+    letter-spacing: 0.04em;
+  }
+</style>

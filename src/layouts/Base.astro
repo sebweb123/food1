@@ -1,0 +1,78 @@
+---
+import "@/styles/global.css";
+import Seo from "@/components/Seo.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Float the header transparently over a hero (homepage). */
+  transparentHeader?: boolean;
+  ogImage?: string;
+}
+
+const {
+  title = "Benedicts — Modern British Restaurant, Norwich",
+  description = "Award-winning modern British cooking on St Benedicts Street, Norwich. Seasonal tasting and à la carte menus, led by Norfolk produce. Reserve a table.",
+  transparentHeader = false,
+  ogImage,
+} = Astro.props;
+
+// Site-wide structured data. TODO: replace [to confirm] placeholders with
+// client-approved address, phone, hours and geo when available.
+const restaurantSchema = {
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  name: "Benedicts",
+  servesCuisine: "Modern British",
+  url: Astro.site?.href,
+  priceRange: "£££",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "St Benedicts Street",
+    addressLocality: "Norwich",
+    addressCountry: "GB",
+  },
+  award: "3 AA Rosettes",
+  acceptsReservations: true,
+};
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fbfbf9" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Add .js to <html> immediately so JS-driven reveals can hide their
+         initial state without ever flashing for no-JS users (see global.css). -->
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+
+    <Seo title={title} description={description} ogImage={ogImage} />
+
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(restaurantSchema)}
+    />
+  </head>
+
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <Header transparent={transparentHeader} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- Restrained scroll reveals, site-wide. Reduced-motion aware. -->
+    <script>
+      import "@/scripts/reveals.client.ts";
+    </script>
+  </body>
+</html>

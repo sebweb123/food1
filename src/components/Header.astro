@@ -1,0 +1,215 @@
+---
+/*
+  Sparse fixed header: wordmark left, minimal nav right, "Reserve" the only
+  accent action. Transparent over the hero (homepage), solidifies on scroll.
+  On pages without a hero, pass transparent={false} for an always-solid bar.
+*/
+interface Props {
+  transparent?: boolean;
+}
+const { transparent = false } = Astro.props;
+
+const nav = [
+  { href: "/menus", label: "Menus" },
+  { href: "/story", label: "Story" },
+  { href: "/press", label: "Press" },
+  { href: "/contact", label: "Contact" },
+];
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path === `${href}/`;
+---
+
+<header
+  class:list={["site-header", { "site-header--transparent": transparent }]}
+  data-header
+>
+  <div class="site-header__inner container">
+    <a href="/" class="wordmark" aria-label="Benedicts — home">Benedicts</a>
+
+    <nav class="nav" aria-label="Primary">
+      <button
+        class="nav__toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        data-nav-toggle
+      >
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__bars" aria-hidden="true"></span>
+      </button>
+
+      <ul class="nav__list" id="primary-nav" data-nav-list>
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="nav__link"
+                aria-current={isCurrent(item.href) ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="nav__reserve">
+          <a href="/book" class="cta cta--sm">Reserve</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Solidify the transparent header once the hero is scrolled past.
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  if (header?.classList.contains("site-header--transparent")) {
+    const onScroll = () => {
+      header.classList.toggle("is-solid", window.scrollY > 40);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  // Mobile nav toggle.
+  const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
+  const list = document.querySelector<HTMLElement>("[data-nav-list]");
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    list?.classList.toggle("is-open", !open);
+    document.documentElement.classList.toggle("nav-open", !open);
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-bg);
+    border-bottom: 1px solid transparent;
+    transition: background 0.4s var(--ease-out), border-color 0.4s var(--ease-out);
+  }
+
+  /* Transparent variant floats over the hero and solidifies on scroll. */
+  .site-header--transparent {
+    position: fixed;
+    inset-inline: 0;
+    background: transparent;
+  }
+  .site-header--transparent.is-solid {
+    background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom-color: var(--color-line);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: clamp(4.5rem, 8vh, 5.5rem);
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .nav__list {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .nav__link {
+    font-size: var(--step--1);
+    letter-spacing: 0.04em;
+    color: var(--color-ink);
+    position: relative;
+    padding-block: 0.25em;
+  }
+  .nav__link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease-out);
+  }
+  .nav__link:hover::after,
+  .nav__link:focus-visible::after,
+  .nav__link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  .cta--sm {
+    font-size: var(--step--1);
+    padding: 0.6em 1.25em;
+  }
+
+  .nav__toggle {
+    display: none;
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 760px) {
+    .nav__toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      position: relative;
+      z-index: 60;
+    }
+    .nav__bars,
+    .nav__bars::before,
+    .nav__bars::after {
+      content: "";
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--color-ink);
+      transition: transform 0.3s var(--ease-out), opacity 0.3s var(--ease-out);
+    }
+    .nav__bars::before {
+      transform: translateY(-7px);
+    }
+    .nav__bars::after {
+      transform: translateY(5.5px);
+    }
+    [aria-expanded="true"] .nav__bars {
+      background: transparent;
+    }
+    [aria-expanded="true"] .nav__bars::before {
+      transform: rotate(45deg);
+    }
+    [aria-expanded="true"] .nav__bars::after {
+      transform: rotate(-45deg) translateY(-1px) translateX(1px);
+    }
+
+    .nav__list {
+      position: fixed;
+      inset: 0;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-md);
+      background: var(--color-bg);
+      transform: translateX(100%);
+      transition: transform 0.4s var(--ease-out);
+    }
+    .nav__list.is-open {
+      transform: translateX(0);
+    }
+    .nav__link {
+      font-family: var(--font-display);
+      font-size: var(--step-2);
+    }
+  }
+</style>

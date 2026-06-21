@@ -1,0 +1,35 @@
+---
+/* Per-page SEO + Open Graph. Site-wide Restaurant JSON-LD lives in Base.astro. */
+interface Props {
+  title: string;
+  description: string;
+  /** Path-relative OG image in /public, or absolute URL. */
+  ogImage?: string;
+}
+const {
+  title,
+  description,
+  ogImage = "/assets/og-default.png",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogUrl = ogImage.startsWith("http")
+  ? ogImage
+  : new URL(ogImage, Astro.site).href;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Benedicts" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogUrl} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogUrl} />

@@ -1,0 +1,47 @@
+---
+/* Vertical rhythm primitive. `space` controls block padding.
+   `border` adds a full-bleed hairline divider at the top (styled in-scope, so
+   it works regardless of where the section is used). */
+interface Props {
+  space?: "md" | "lg" | "xl" | "2xl";
+  border?: boolean;
+  as?: keyof HTMLElementTagNameMap;
+  id?: string;
+  class?: string;
+}
+const {
+  space = "xl",
+  border = false,
+  as: Tag = "section",
+  id,
+  class: className = "",
+} = Astro.props;
+---
+
+<Tag
+  id={id}
+  class:list={["section", `section--${space}`, { "section--border": border }, className]}
+>
+  <slot />
+</Tag>
+
+<style>
+  .section {
+    padding-block: var(--pad);
+  }
+  .section--md {
+    --pad: var(--space-md);
+  }
+  .section--lg {
+    --pad: var(--space-lg);
+  }
+  .section--xl {
+    --pad: clamp(var(--space-lg), 10vw, var(--space-xl));
+  }
+  .section--2xl {
+    --pad: clamp(var(--space-xl), 14vw, var(--space-2xl));
+  }
+  .section--border {
+    border-top: 1px solid var(--color-line);
+  }
+</style>

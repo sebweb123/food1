@@ -1,0 +1,122 @@
+---
+import { getCollection } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import Container from "@/components/Container.astro";
+import Section from "@/components/Section.astro";
+
+const press = (await getCollection("press")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Base
+  title="Press & Recognition — Benedicts, Norwich"
+  description="Awards, rosettes and features for Benedicts, Norwich — recognition for modern British cooking led by Norfolk produce."
+>
+  <Section space="xl">
+    <Container narrow>
+      <p class="label" data-reveal>Recognition</p>
+      <h1 class="press-title" data-reveal data-reveal-delay="0.05">
+        Quietly, and on its own terms.
+      </h1>
+      <p class="press-lead" data-reveal data-reveal-delay="0.1">
+        A short record of the rosettes, awards and features the kitchen has
+        earned. We let the cooking speak first.
+      </p>
+    </Container>
+  </Section>
+
+  <Section space="md">
+    <Container narrow>
+      <ul class="press-list" data-reveal-group>
+        {
+          press.map((entry) => (
+            <li class="press-item" data-reveal>
+              <div class="press-item__meta">
+                {entry.data.source && (
+                  <p class="press-item__source">{entry.data.source}</p>
+                )}
+                {entry.data.date && <p class="press-item__date">{entry.data.date}</p>}
+              </div>
+              <div class="press-item__body">
+                <h2 class={`press-item__title ${entry.data.placeholder ? "is-tbc" : ""}`}>
+                  {entry.data.title}
+                </h2>
+                {entry.data.excerpt && (
+                  <p class="press-item__excerpt">{entry.data.excerpt}</p>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </Container>
+  </Section>
+
+  <Section space="lg" class="press-cta">
+    <Container narrow>
+      <a href="/book" class="cta" data-reveal>Reserve a table</a>
+    </Container>
+  </Section>
+</Base>
+
+<style>
+  .press-title {
+    font-size: var(--step-3);
+    letter-spacing: -0.02em;
+    margin-block: var(--space-sm) var(--space-md);
+    max-width: 16ch;
+  }
+  .press-lead {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    color: var(--color-ink-soft);
+    max-width: 46ch;
+  }
+
+  .press-list {
+    display: grid;
+  }
+  .press-item {
+    display: grid;
+    gap: var(--space-sm);
+    grid-template-columns: 1fr;
+    padding-block: var(--space-lg);
+    border-top: 1px solid var(--color-line);
+  }
+  .press-item:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+  @media (min-width: 760px) {
+    .press-item {
+      grid-template-columns: 12rem 1fr;
+      gap: var(--space-lg);
+    }
+  }
+  .press-item__source {
+    font-size: var(--step--1);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-accent-deep);
+  }
+  .press-item__date {
+    color: var(--color-ink-soft);
+    font-size: var(--step--1);
+    margin-top: var(--space-xs);
+  }
+  .press-item__title {
+    font-size: var(--step-2);
+    letter-spacing: -0.01em;
+  }
+  .press-item__title.is-tbc {
+    color: var(--color-accent-deep);
+  }
+  .press-item__excerpt {
+    margin-top: var(--space-sm);
+    color: var(--color-ink-soft);
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    line-height: 1.3;
+    max-width: 48ch;
+  }
+</style>

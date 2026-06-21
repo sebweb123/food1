@@ -1,0 +1,182 @@
+---
+import Base from "@/layouts/Base.astro";
+import Section from "@/components/Section.astro";
+---
+
+<Base
+  title="Find us — Benedicts, Norwich"
+  description="Benedicts on St Benedicts Street, in the heart of the Norwich Lanes. Opening hours, location and how to reach us."
+>
+  <Section space="xl">
+    <div class="container contact__grid">
+      <div class="contact__details">
+        <p class="label" data-reveal>Find us</p>
+        <h1 class="contact__title" data-reveal data-reveal-delay="0.05">
+          In the heart of the Lanes.
+        </h1>
+
+        <address class="contact__meta" data-reveal data-reveal-delay="0.1">
+          <p>
+            Benedicts · St Benedicts Street, Norwich
+            <span class="tbc">[full address to confirm]</span>
+          </p>
+          <p>
+            Lunch &amp; dinner, Wednesday–Sunday
+            <span class="tbc">[exact hours to confirm]</span>
+          </p>
+          <p>
+            In the heart of the Norwich Lanes. Parking and travel details on
+            request.
+          </p>
+        </address>
+
+        <!-- Map embed placeholder. TODO: drop in a real map embed (Google Maps /
+             Mapbox / OpenStreetMap iframe) once the exact location is confirmed. -->
+        <div class="contact__map" role="img" aria-label="Map placeholder — Benedicts, St Benedicts Street, Norwich" data-reveal>
+          <span class="label">Map embed</span>
+          <span class="contact__map-note">St Benedicts Street, Norwich · [embed to confirm]</span>
+        </div>
+      </div>
+
+      <div class="contact__form-wrap" data-reveal data-reveal-delay="0.08">
+        <form class="contact-form" data-contact-form novalidate>
+          <p class="contact-form__intro">Send us a message and we'll be in touch.</p>
+
+          <div class="field">
+            <label for="c-name">Name</label>
+            <input id="c-name" name="name" type="text" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label for="c-email">Email</label>
+            <input id="c-email" name="email" type="email" autocomplete="email" required />
+          </div>
+
+          <div class="field">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" name="message" rows="5" required></textarea>
+          </div>
+
+          <button type="submit" class="cta">Send</button>
+          <p class="contact-form__demo">Demo — this form is not connected to a backend.</p>
+        </form>
+
+        <div class="contact-success" data-contact-success hidden>
+          <p class="label">Thank you</p>
+          <p class="contact-success__msg">
+            Your message is on its way. We'll reply as soon as we can.
+          </p>
+          <p class="contact-form__demo">[Demo — no message is actually sent]</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+</Base>
+
+<script>
+  // Front-end only: validate lightly, then show the designed success state.
+  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+  const success = document.querySelector<HTMLElement>("[data-contact-success]");
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    form.hidden = true;
+    if (success) {
+      success.hidden = false;
+      success.setAttribute("tabindex", "-1");
+      success.focus();
+    }
+  });
+</script>
+
+<style>
+  .contact__grid {
+    display: grid;
+    gap: clamp(var(--space-lg), 8vw, var(--space-xl));
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 860px) {
+    .contact__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .contact__title {
+    font-size: var(--step-3);
+    letter-spacing: -0.02em;
+    margin-block: var(--space-sm) var(--space-lg);
+    max-width: 12ch;
+  }
+  .contact__meta {
+    font-style: normal;
+    display: grid;
+    gap: var(--space-sm);
+    font-size: var(--step-1);
+    font-family: var(--font-display);
+    line-height: 1.35;
+    color: var(--color-ink);
+  }
+  .tbc {
+    color: var(--color-accent-deep);
+    font-family: var(--font-body);
+    font-size: 0.78em;
+  }
+  .contact__map {
+    margin-top: var(--space-lg);
+    aspect-ratio: 3 / 2;
+    background: repeating-linear-gradient(135deg, #efeee8, #efeee8 10px, #eae9e2 10px, #eae9e2 20px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+    color: var(--color-ink-soft);
+  }
+
+  .contact-form {
+    display: grid;
+    gap: var(--space-md);
+  }
+  .contact-form__intro {
+    color: var(--color-ink-soft);
+  }
+  .field {
+    display: grid;
+    gap: var(--space-xs);
+  }
+  .field label {
+    font-size: var(--step--1);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+  .field input,
+  .field textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.6em 0;
+    font-size: var(--step-0);
+    transition: border-color 0.3s var(--ease-out);
+  }
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-bottom-color: var(--color-accent);
+  }
+  .contact-form .cta {
+    justify-self: start;
+  }
+  .contact-form__demo {
+    font-size: var(--step--1);
+    color: var(--color-ink-soft);
+  }
+  .contact-success__msg {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.2;
+    margin-block: var(--space-sm) var(--space-md);
+  }
+</style>

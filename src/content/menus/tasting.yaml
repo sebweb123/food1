@@ -1,0 +1,14 @@
+title: Tasting Menu
+kind: tasting
+order: 1
+intro: The full arc of the season, served to the whole table.
+sections:
+  - dishes:
+      - name: Snacks from the kitchen
+      - name: Norfolk Asparagus · Brown Butter · Wild Garlic
+      - name: Cromer Crab · Cucumber · Sea Herbs
+      - name: Stone Bass · Mussels · Sea Vegetables
+      - name: Aged Red Poll Beef · Ember Onion · Bone Marrow
+      - name: Norfolk Cheeses
+      - name: Burnt Honey Custard · Sheep's Milk · Toasted Oats
+note: Tasting menu served to the whole table. Wine pairing available. [Price to confirm]

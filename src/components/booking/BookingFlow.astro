@@ -1,0 +1,347 @@
+---
+// Designed, front-end-only multi-step reservation flow.
+// No backend: handlers are stubbed and the final step shows a designed
+// confirmation. Built for keyboard use with visible focus and real labels.
+const partySizes = ["1", "2", "3", "4", "5", "6", "7", "8", "9+"];
+const lunch = ["12:00", "12:30", "13:00", "13:30", "14:00"];
+const dinner = ["18:00", "18:30", "19:00", "19:30", "20:00", "20:30"];
+const steps = ["Party size", "Date", "Time", "Your details", "Confirm"];
+---
+
+<div class="booking" data-booking-root>
+  <form class="booking__form" data-booking novalidate>
+    <ol class="booking__progress" data-booking-progress>
+      {
+        steps.map((label, i) => (
+          <li class="booking__progress-item">
+            <span class="booking__progress-num">{i + 1}</span>
+            <span class="booking__progress-label">{label}</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <!-- Step 1 — Party size -->
+    <fieldset class="step" data-step="0" aria-labelledby="s0">
+      <legend class="step__legend" id="s0">How many in your party?</legend>
+      <div class="choice-grid" role="radiogroup" aria-labelledby="s0">
+        {
+          partySizes.map((n, i) => (
+            <label class="choice">
+              <input type="radio" name="party" value={n} required checked={i === 1} />
+              <span>{n}</span>
+            </label>
+          ))
+        }
+      </div>
+      <p class="step__hint">For parties larger than nine, please <a href="/contact" class="link-underline">get in touch</a>.</p>
+    </fieldset>
+
+    <!-- Step 2 — Date -->
+    <fieldset class="step" data-step="1" aria-labelledby="s1" hidden>
+      <legend class="step__legend" id="s1">Which day suits you?</legend>
+      <div class="field field--inline">
+        <label for="b-date">Date</label>
+        <input id="b-date" name="date" type="date" required />
+      </div>
+      <p class="step__hint">We serve lunch and dinner, Wednesday to Sunday.</p>
+    </fieldset>
+
+    <!-- Step 3 — Time -->
+    <fieldset class="step" data-step="2" aria-labelledby="s2" hidden>
+      <legend class="step__legend" id="s2">And what time?</legend>
+      <p class="choice-heading">Lunch</p>
+      <div class="choice-grid" role="radiogroup" aria-label="Lunch sittings">
+        {
+          lunch.map((t) => (
+            <label class="choice">
+              <input type="radio" name="time" value={t} required />
+              <span>{t}</span>
+            </label>
+          ))
+        }
+      </div>
+      <p class="choice-heading">Dinner</p>
+      <div class="choice-grid" role="radiogroup" aria-label="Dinner sittings">
+        {
+          dinner.map((t) => (
+            <label class="choice">
+              <input type="radio" name="time" value={t} required />
+              <span>{t}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <!-- Step 4 — Details -->
+    <fieldset class="step" data-step="3" aria-labelledby="s3" hidden>
+      <legend class="step__legend" id="s3">Your details</legend>
+      <div class="field">
+        <label for="b-name">Name</label>
+        <input id="b-name" name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="b-email">Email</label>
+        <input id="b-email" name="email" type="email" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="b-phone">Phone</label>
+        <input id="b-phone" name="phone" type="tel" autocomplete="tel" required />
+      </div>
+      <div class="field">
+        <label for="b-notes">Anything we should know? <span class="field__opt">(optional)</span></label>
+        <textarea id="b-notes" name="notes" rows="3" placeholder="Allergies, dietary needs, a celebration…"></textarea>
+      </div>
+    </fieldset>
+
+    <!-- Step 5 — Review -->
+    <fieldset class="step" data-step="4" aria-labelledby="s4" hidden>
+      <legend class="step__legend" id="s4">Does this look right?</legend>
+      <dl class="review" data-booking-review>
+        <div><dt>Party</dt><dd data-review="party">—</dd></div>
+        <div><dt>Date</dt><dd data-review="date">—</dd></div>
+        <div><dt>Time</dt><dd data-review="time">—</dd></div>
+        <div><dt>Name</dt><dd data-review="name">—</dd></div>
+        <div><dt>Email</dt><dd data-review="email">—</dd></div>
+        <div><dt>Phone</dt><dd data-review="phone">—</dd></div>
+        <div data-review-notes-row><dt>Notes</dt><dd data-review="notes">—</dd></div>
+      </dl>
+    </fieldset>
+
+    <div class="booking__nav">
+      <button type="button" class="booking__back link-underline" data-booking-back hidden>
+        Back
+      </button>
+      <button type="button" class="cta" data-booking-next>Continue</button>
+      <button type="submit" class="cta" data-booking-confirm hidden>
+        Confirm reservation
+      </button>
+    </div>
+  </form>
+
+  <!-- Designed confirmation state -->
+  <section
+    class="booking-success"
+    data-booking-success
+    aria-labelledby="success-h"
+    hidden
+  >
+    <p class="label">Reservation</p>
+    <h2 class="booking-success__h" id="success-h">You're booked.</h2>
+    <p class="booking-success__msg">
+      We look forward to having you at the table. A confirmation is on its way.
+    </p>
+    <dl class="review review--success" data-booking-success-review></dl>
+    <p class="booking-success__demo">[Demo — no booking is actually made]</p>
+    <a href="/" class="link-underline">Back to home</a>
+  </section>
+</div>
+
+<script>
+  import "@/scripts/booking.client.ts";
+</script>
+
+<style>
+  .booking {
+    max-width: 46rem;
+  }
+
+  /* Progress */
+  .booking__progress {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+  }
+  .booking__progress-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    color: var(--color-ink-soft);
+    font-size: var(--step--1);
+  }
+  .booking__progress-num {
+    display: grid;
+    place-items: center;
+    width: 1.9em;
+    height: 1.9em;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    font-variant-numeric: tabular-nums;
+  }
+  .booking__progress-item[data-state="active"] {
+    color: var(--color-ink);
+  }
+  .booking__progress-item[data-state="active"] .booking__progress-num {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-bg);
+  }
+  .booking__progress-item[data-state="done"] .booking__progress-num {
+    border-color: var(--color-accent);
+    color: var(--color-accent-deep);
+  }
+  @media (max-width: 620px) {
+    .booking__progress-label {
+      display: none;
+    }
+  }
+
+  /* Steps */
+  .step {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-height: 16rem;
+  }
+  .step__legend {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin-bottom: var(--space-lg);
+    padding: 0;
+  }
+  .step__hint {
+    margin-top: var(--space-md);
+    color: var(--color-ink-soft);
+    font-size: var(--step--1);
+  }
+
+  /* Choice (radio-as-button) grids */
+  .choice-heading {
+    font-size: var(--step--1);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent-deep);
+    margin: var(--space-md) 0 var(--space-sm);
+  }
+  .choice-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+  .choice {
+    cursor: pointer;
+  }
+  .choice input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .choice span {
+    display: grid;
+    place-items: center;
+    min-width: 3.4rem;
+    padding: 0.7em 1.1em;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.25s var(--ease-out), background 0.25s var(--ease-out), color 0.25s var(--ease-out);
+  }
+  .choice input:checked + span {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-bg);
+  }
+  .choice input:focus-visible + span {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  /* Fields */
+  .field {
+    display: grid;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-md);
+    max-width: 28rem;
+  }
+  .field--inline {
+    max-width: 18rem;
+  }
+  .field label {
+    font-size: var(--step--1);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+  .field__opt {
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .field input,
+  .field textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.6em 0;
+    font-size: var(--step-0);
+    transition: border-color 0.3s var(--ease-out);
+  }
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-bottom-color: var(--color-accent);
+  }
+
+  /* Review */
+  .review {
+    display: grid;
+    gap: 0;
+  }
+  .review > div {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: var(--space-md);
+    padding-block: var(--space-sm);
+    border-top: 1px solid var(--color-line);
+  }
+  .review > div:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .review dt {
+    color: var(--color-ink-soft);
+    font-size: var(--step--1);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .review dd {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+  }
+
+  /* Nav */
+  .booking__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    margin-top: var(--space-xl);
+  }
+  .booking__back {
+    background: none;
+    color: var(--color-ink-soft);
+  }
+
+  /* Success */
+  .booking-success__h {
+    font-size: var(--step-3);
+    letter-spacing: -0.02em;
+    margin-block: var(--space-sm) var(--space-md);
+  }
+  .booking-success__msg {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    color: var(--color-ink-soft);
+    max-width: 40ch;
+    margin-bottom: var(--space-lg);
+  }
+  .review--success {
+    margin-bottom: var(--space-lg);
+  }
+  .booking-success__demo {
+    color: var(--color-accent-deep);
+    font-size: var(--step--1);
+    margin-bottom: var(--space-md);
+  }
+</style>

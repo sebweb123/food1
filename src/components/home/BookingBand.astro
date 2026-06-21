@@ -1,0 +1,37 @@
+---
+import Section from "@/components/Section.astro";
+---
+
+<Section space="2xl" class="booking-band">
+  <div class="container container--narrow booking-band__inner">
+    <h2 class="booking-band__heading" data-reveal>Join us at the table.</h2>
+    <p class="booking-band__sub" data-reveal data-reveal-delay="0.06">
+      Lunch and dinner, Wednesday to Sunday. Private dining on request.
+    </p>
+    <a href="/book" class="cta" data-reveal data-reveal-delay="0.12">
+      Reserve a table
+    </a>
+  </div>
+</Section>
+
+<style>
+  .booking-band__inner {
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-md);
+  }
+  .booking-band__heading {
+    font-size: var(--step-3);
+    letter-spacing: -0.015em;
+  }
+  .booking-band__sub {
+    color: var(--color-ink-soft);
+    font-size: var(--step-1);
+    font-family: var(--font-display);
+    max-width: 40ch;
+  }
+  .booking-band__inner .cta {
+    margin-top: var(--space-sm);
+  }
+</style>

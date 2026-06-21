@@ -1,0 +1,113 @@
+---
+import { Image } from "astro:assets";
+import { assets, getAssetImage, type AssetKey, type AssetSlot } from "@/lib/assets";
+
+interface Props {
+  slot: AssetKey;
+  /** Responsive sizes attribute */
+  sizes?: string;
+  /** Eager-load above-the-fold media (hero). Defaults to lazy. */
+  priority?: boolean;
+  /** Extra class on the figure wrapper */
+  class?: string;
+  /** Override alt (rare — prefer editing the asset map) */
+  alt?: string;
+}
+
+const {
+  slot,
+  sizes = "100vw",
+  priority = false,
+  class: className = "",
+  alt,
+} = Astro.props;
+
+const meta: AssetSlot = assets[slot];
+const img = getAssetImage(slot);
+const altText = alt ?? meta.alt;
+const hasVideo = Boolean(meta.video);
+const widths = [480, 768, 1080, 1440, 1920];
+---
+
+<figure class={`media ${className}`} style={`--ratio:${meta.ratio}`}>
+  {
+    hasVideo ? (
+      <video
+        class="media__el"
+        poster={meta.poster ? `/${meta.poster}` : undefined}
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-label={altText}
+        data-video-autoplay
+      >
+        <source src={`/${meta.video}`} type="video/mp4" />
+      </video>
+    ) : img ? (
+      <Image
+        class="media__el"
+        src={img}
+        alt={altText}
+        widths={widths}
+        sizes={sizes}
+        loading={priority ? "eager" : "lazy"}
+        fetchpriority={priority ? "high" : "auto"}
+        decoding="async"
+      />
+    ) : (
+      <div class="media__placeholder" role="img" aria-label={altText}>
+        <span class="label">Asset slot</span>
+        <span class="media__slotname">{slot}</span>
+        <span class="media__note">{meta.note}</span>
+      </div>
+    )
+  }
+</figure>
+
+<style>
+  .media {
+    margin: 0;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: var(--color-line);
+  }
+
+  .media__el {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: var(--ratio);
+    object-fit: cover;
+  }
+
+  /* Labelled placeholder — correct ratio so there is no layout shift. */
+  .media__placeholder {
+    aspect-ratio: var(--ratio);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: var(--space-md);
+    background: repeating-linear-gradient(
+      135deg,
+      #efeee8,
+      #efeee8 10px,
+      #eae9e2 10px,
+      #eae9e2 20px
+    );
+    color: var(--color-ink-soft);
+  }
+
+  .media__slotname {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    color: var(--color-ink);
+  }
+
+  .media__note {
+    font-size: var(--step--1);
+    max-width: 42ch;
+  }
+</style>

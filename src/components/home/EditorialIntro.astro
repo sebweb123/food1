@@ -1,0 +1,28 @@
+---
+import Container from "@/components/Container.astro";
+import Section from "@/components/Section.astro";
+---
+
+<Section space="2xl" class="intro">
+  <Container>
+    <p class="intro__statement" data-reveal>
+      We cook to the calendar, not the clock. Every plate begins in a Norfolk
+      field, along the North Sea, or in the hands of a grower we know by name —
+      and arrives as something quietly extraordinary.
+    </p>
+  </Container>
+</Section>
+
+<style>
+  .intro__statement {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--step-3);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    max-width: 22ch;
+    /* Asymmetric — pushed off the left edge, Comme Soie energy */
+    margin-left: clamp(0rem, 8vw, 10rem);
+    text-wrap: balance;
+  }
+</style>

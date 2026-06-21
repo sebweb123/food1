@@ -1,0 +1,42 @@
+---
+import Base from "@/layouts/Base.astro";
+import Container from "@/components/Container.astro";
+import Section from "@/components/Section.astro";
+import BookingFlow from "@/components/booking/BookingFlow.astro";
+---
+
+<Base
+  title="Reserve a table — Benedicts, Norwich"
+  description="Reserve a table at Benedicts, Norwich. A few details and you're in — lunch and dinner, Wednesday to Sunday."
+>
+  <Section space="xl">
+    <Container>
+      <header class="book-head">
+        <p class="label">Reserve a table</p>
+        <h1 class="book-head__title">A few details and you're in.</h1>
+        <p class="book-head__sub">
+          We'll hold your table and send a confirmation.
+        </p>
+      </header>
+      <BookingFlow />
+    </Container>
+  </Section>
+</Base>
+
+<style>
+  .book-head {
+    max-width: 46rem;
+    margin-bottom: var(--space-xl);
+  }
+  .book-head__title {
+    font-size: var(--step-3);
+    letter-spacing: -0.02em;
+    margin-block: var(--space-sm) var(--space-md);
+    max-width: 16ch;
+  }
+  .book-head__sub {
+    color: var(--color-ink-soft);
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+  }
+</style>

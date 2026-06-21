@@ -1,0 +1,43 @@
+title: À la carte
+kind: carte
+order: 2
+intro: A shorter visit. Three courses, drawn from the same morning's produce.
+sections:
+  - name: Starters
+    dishes:
+      - name: Norfolk Asparagus · Brown Butter · Wild Garlic
+        description: The first cut of the season, barely dressed.
+        dietary: [v]
+      - name: Cromer Crab · Cucumber · Sea Herbs
+        description: Caught along our coast, served cool and clean.
+      - name: Smoked Eel · Beetroot · Horseradish
+        description: From the Broads, with our own cured beetroot.
+      - name: Heritage Tomatoes · Whipped Curd · Basil Oil
+        description: Late-summer tomatoes from a grower up the road.
+        dietary: [v]
+  - name: Mains
+    dishes:
+      - name: Stone Bass · Mussels · Sea Vegetables
+        description: Line-caught, with a broth of its own shells.
+      - name: Aged Red Poll Beef · Ember Onion · Bone Marrow
+        description: Native Norfolk cattle, cooked over fire.
+      - name: Norfolk Quail · Sweetcorn · Girolles
+        description: Roasted on the bone, with the first of the chanterelles.
+      - name: Roast Celeriac · Cobnuts · Aged Cheddar
+        description: Slow-cooked whole, glazed in its own juices.
+        dietary: [v]
+  - name: Desserts
+    dishes:
+      - name: Burnt Honey Custard · Sheep's Milk · Toasted Oats
+        description: Sweetness with a darker edge.
+        dietary: [v]
+      - name: Rhubarb · Buttermilk · Ginger
+        description: Forced rhubarb, poached and raw.
+        dietary: [v]
+      - name: Dark Chocolate · Sea Salt · Malt
+        description: A short, deep finish.
+        dietary: [v]
+      - name: Norfolk Cheeses
+        description: A small board from the county's dairies.
+        dietary: [v]
+note: A vegetarian à la carte is available alongside this menu. [Prices to confirm]

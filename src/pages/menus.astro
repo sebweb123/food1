@@ -1,0 +1,183 @@
+---
+import { getCollection } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import Container from "@/components/Container.astro";
+import Section from "@/components/Section.astro";
+
+const menus = (await getCollection("menus")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const dietaryLabels: Record<string, string> = {
+  v: "Vegetarian",
+  vg: "Vegan",
+  gf: "Gluten-free",
+};
+---
+
+<Base
+  title="Menus — Benedicts, Norwich"
+  description="Seasonal tasting and à la carte menus at Benedicts, Norwich — modern British cooking led by Norfolk produce. A recent snapshot; ask your server what's landed today."
+>
+  <Section space="xl" class="menus-intro">
+    <Container narrow>
+      <p class="label" data-reveal>Menus</p>
+      <h1 class="menus-intro__title" data-reveal data-reveal-delay="0.05">
+        What the season has landed.
+      </h1>
+      <p class="menus-intro__lead" data-reveal data-reveal-delay="0.1">
+        Our menus change with the season. The dishes below are a recent
+        snapshot; ask your server what's landed today.
+      </p>
+    </Container>
+  </Section>
+
+  {
+    menus.map((menu) => (
+      <Section space="lg" border class="menu" id={menu.data.kind}>
+        <Container narrow>
+          <header class="menu__head" data-reveal>
+            <h2 class="menu__title">{menu.data.title}</h2>
+            {menu.data.intro && <p class="menu__intro">{menu.data.intro}</p>}
+          </header>
+
+          {menu.data.sections?.map((section) => (
+            <div class="menu__section" data-reveal-group>
+              {section.name && <h3 class="menu__section-name" data-reveal>{section.name}</h3>}
+              <ul class="menu__dishes">
+                {section.dishes.map((dish) => (
+                  <li class="dish" data-reveal>
+                    <p class="dish__name">
+                      {dish.name}
+                      {dish.dietary?.map((code) => (
+                        <abbr
+                          class="dish__diet"
+                          title={dietaryLabels[code] ?? code}
+                        >
+                          {code}
+                        </abbr>
+                      ))}
+                    </p>
+                    {dish.description && (
+                      <p class="dish__desc">{dish.description}</p>
+                    )}
+                    {dish.price && <p class="dish__price">{dish.price}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          {menu.data.note && <p class="menu__note" data-reveal>{menu.data.note}</p>}
+        </Container>
+      </Section>
+    ))
+  }
+
+  <Section space="lg" border class="menus-foot">
+    <div class="container container--narrow menus-foot__inner">
+      <p class="menus-foot__diet" data-reveal>
+        Vegetarian menu available. Please tell us about allergies or dietary
+        needs when you book.
+      </p>
+      <a href="/book" class="cta" data-reveal data-reveal-delay="0.06">
+        Reserve a table
+      </a>
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .menus-intro__title {
+    font-size: var(--step-3);
+    letter-spacing: -0.02em;
+    margin-block: var(--space-sm) var(--space-md);
+  }
+  .menus-intro__lead {
+    font-size: var(--step-1);
+    color: var(--color-ink-soft);
+    font-family: var(--font-display);
+    max-width: 46ch;
+  }
+
+  .menu__head {
+    margin-bottom: var(--space-lg);
+  }
+  .menu__title {
+    font-size: var(--step-2);
+    letter-spacing: -0.01em;
+  }
+  .menu__intro {
+    margin-top: var(--space-xs);
+    color: var(--color-ink-soft);
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+  }
+
+  .menu__section + .menu__section {
+    margin-top: var(--space-lg);
+  }
+  .menu__section-name {
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-accent-deep);
+    margin-bottom: var(--space-md);
+  }
+
+  .menu__dishes {
+    display: grid;
+    gap: var(--space-md);
+  }
+  .dish__name {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    line-height: 1.25;
+  }
+  .dish__diet {
+    display: inline-block;
+    margin-left: 0.5em;
+    font-family: var(--font-body);
+    font-size: 0.55em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    vertical-align: middle;
+    color: var(--color-accent);
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    padding: 0.25em 0.6em;
+    text-decoration: none;
+  }
+  .dish__desc {
+    margin-top: var(--space-xs);
+    color: var(--color-ink-soft);
+    max-width: 52ch;
+  }
+  .dish__price {
+    margin-top: var(--space-xs);
+    color: var(--color-accent-deep);
+    font-size: var(--step--1);
+  }
+
+  .menu__note {
+    margin-top: var(--space-lg);
+    color: var(--color-ink-soft);
+    font-size: var(--step-0);
+    font-style: italic;
+  }
+
+  .menus-foot__inner {
+    display: grid;
+    gap: var(--space-md);
+  }
+  .menus-foot__diet {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    max-width: 44ch;
+  }
+  .menus-foot__inner .cta {
+    justify-self: start;
+  }
+</style>
